@@ -133,7 +133,7 @@ func runMigration() {
 
 	var dsn string
 	if dbSocketPath != "" {
-		dsn = fmt.Sprintf("%s:%s@unix(%s)/%s?charset=utf8mb4&parseTime=true&loc=local&multiStatements=true",
+		dsn = fmt.Sprintf("%s:%s@unix(%s)/%s?charset=utf8mb4&parseTime=true&loc=Local&multiStatements=true",
 			dbuser, dbPass, dbSocketPath, dbName)
 	} else {
 		//　開発環境では、envファイルから環境変数DB_DSNを直接読み込む
