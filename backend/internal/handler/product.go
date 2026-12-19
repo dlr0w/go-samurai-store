@@ -364,7 +364,7 @@ func GetHomePageProductsHandler(c *gin.Context) {
 				p.id,
 				p.name,
 				p.price,
-				p.image_url
+				p.image_url,
 				COALESCE(ROUND(AVG(r.score), 1), 0.0) AS review_avg,
 				COALESCE(COUNT(r.id), 0) AS review_count
 			FROM products AS p
@@ -384,7 +384,8 @@ func GetHomePageProductsHandler(c *gin.Context) {
 		for rows.Next() {
 			var p HomePageProduct
 			var imageUrl sql.NullString
-			if err := rows.Scan(&p.ID, &p.Name, &p.Price, &imageUrl); err != nil {
+			if err := rows.Scan(&p.ID, &p.Name, &p.Price, &imageUrl, &p.ReviewAVG,
+				&p.ReviewCount); err != nil {
 				log.Printf("新着商品スキャンエラー: %v", err)
 				newArrivalErr = err
 				return
@@ -406,7 +407,7 @@ func GetHomePageProductsHandler(c *gin.Context) {
 			p.id,
 			p.name,
 			p.price,
-			p.image_url
+			p.image_url,
 			COALESCE(ROUND(AVG(r.score), 1), 0.0) AS review_avg,
 			COALESCE(COUNT(r.id), 0) AS review_count
 		FROM products AS p
@@ -427,7 +428,8 @@ func GetHomePageProductsHandler(c *gin.Context) {
 		for rows.Next() {
 			var p HomePageProduct
 			var imageUrl sql.NullString
-			if err := rows.Scan(&p.ID, &p.Name, &p.Price, &imageUrl); err != nil {
+			if err := rows.Scan(&p.ID, &p.Name, &p.Price, &imageUrl, &p.ReviewAVG,
+				&p.ReviewCount); err != nil {
 				log.Printf("注目商品スキャンエラー: %v", err)
 				hotItemsErr = err
 				return
